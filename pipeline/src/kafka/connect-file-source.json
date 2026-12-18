@@ -1,0 +1,13 @@
+{
+    "name": "file-source-connector",
+    "config": {
+        "connector.class": "FileStreamSource",
+        "task.max": "1",
+        "file": "/data/logs/",
+        "topic": "logs-raw",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter.schema.registry.url": "http://schema-registry:8085",
+        "errors.tolerance": "all",
+        "errors.deadletterqueue.topic.name": "dlq-logs"
+    }
+}
