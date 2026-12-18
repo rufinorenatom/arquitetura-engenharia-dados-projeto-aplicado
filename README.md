@@ -11,9 +11,13 @@
 #### 1.1.1 Análise de Contexto
 
 Com a evolução da arquitetura de sistemas de silos monolíticos para estruturas distribuídas, orientadas a serviços. APIs passaram a ser componentes essenciais, atuando como conectores entre sistemas internos, parceiros externos e aplicações cliente. Essa integração viabilizou escalabilidade, reutilização de funcionalidades e aceleração de novos modelos de negócio — da automação de processos ao consumo de microsserviços em tempo real.
+
 Com essa evolução, os ambientes corporativos se tornaram mais expostos. Cada endpoint de uma API representa uma possível superfície de ataque, e a troca constante de dados aumentou a atratividade para cibercriminosos. Os ataques não são mais genéricos, mas sim direcionados, explorando falhas em autenticação, permissões excessivas, e injeções por meio de requisições manipuladas.
+
 A segurança deixou de ser periférica e passou a integrar o design das aplicações. Estratégias como API Gateway, rate limiting, OAuth 2.0, tokenização e Zero Trust se tornaram padrões. Mas proteger é apenas parte da equação.
+
 A detecção e análise de ameaças evoluíram para além dos firewalls. Cada requisição recebida por uma API é um vetor de informação. Logs de acesso, payloads incomuns, variações no header HTTP, e até mudanças nos padrões de tempo de resposta podem indicar comportamento suspeito.
+
 Neste sentindo, é fundamental dispor de ferramentas para analisar os dados das requisições de APIs para permitir a identificação de um ataque em tempo real e adotar uma abordagem baseada em observabilidade e inteligência aplicada aos dados transacionas das APIs.
 
 #### 1.1.2. Justificativas
