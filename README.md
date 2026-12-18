@@ -4,7 +4,7 @@
 
 ### Relatório de Projeto Aplicado desenvolvido para fins de conclusão do curso de Engenharia e Arquitetura de Dados.
 
-#### 1. CANVAS do Projeto Aplicado
+### 1. CANVAS do Projeto Aplicado
 
 #### 1.1. Desafio
 
@@ -81,3 +81,109 @@ Neste sentindo, é fundamental dispor de ferramentas para analisar os dados das 
     </tr>
 </table>
         
+#### 1.2. Solução
+
+#### 1.2.1. Objetivo SMART
+
+Até 24 de agosto de 2025, implementar uma solução que faça a ingestão e o processamento de 100% dos logs de requisições das APIs em um data lake centralizado, usando Apache Kafka para streaming, Apache Spark para processamento em lote e em tempo real, e Apache Airflow para orquestração, de modo a alimentar um dashboard no Grafana com as métricas de volume de requisições, taxa de erros e latência médias. A solução deverá garantir cobertura mínima de 95% dos logs coletados e tempo de atualização do dashboard de, no máximo, 5 minutos, capacitando as equipes de segurança e DevOps a monitorar proativamente o desempenho e detectar anomalias em tempo real.
+
+#### 1.2.2. Escopo do Projeto
+
+**Objetivos**
+
+- Gerar logs "Mockados" para representar os logs reais;
+- Processar, armazenar e enriquecer esses logs em um **data lake** centralizado;
+- Orquestrar pipelines de dados com cadência definida;
+- Expor métricas chave em **dashboard** do **Grafana**;
+- Garantir SLA de atualização do **dashboard** de até 5 minutos.
+
+**Premissas**
+
+- Logs "mockados" gerados em arquivos;
+- A equipe tem conhecimentos básicos em **Apache Kafka**, **Spark**, **Airflow** e **Grafana**;
+- Infraestrutura on-primeses para **data lake** e **clusters**.
+
+**Restrições**
+
+- Prazo máximo para entrega do **MVP** do **dashboard** até 24 de agosto de 2025;
+- Uso obrigatório de ferramentas **open source** aprovadas (**Kafka**, **Spark**, **Airflow** e **Grafana**);
+- Limite de ingestão inicial de até 5.000 requisições por segundo com possibilidade de escalonamento futuro;
+- Processamento em lote não deve ocorrer em horário comercial.
+
+**Fora do Escopo**
+
+- Desenvolvimento ou alteração de APIs produtoras de logs (exceto API para a geração dos logs "mockados");
+- **Dashboard** para métricas de negócio (apenas indicadores operacionais e de segurança).
+
+**Recursos**
+
+##### 1. Infraestrutura
+
+##### 1.1. Servidor on-primese
+##### 1.2. **Data Lake HDFS**
+##### 1.3. **Cluster** de processamento distribuído **Apache Spark**
+##### 1.4. Broker de mensagens **Apache Kafka**
+##### 1.5. Orquestrador de workflows **Apache Airflow**
+##### 1.6. Ferramenta de Observabilidade **Grafana**
+
+##### 2. Ferramentas e Tecnologias
+
+
+<table style="width:100%;">
+  <tr style="font-weight:bold">
+        <td>Categoria</td>
+        <td>Ferramenta/Serviço</td>
+    </tr>
+    <tr>
+    	<td>Geração de Logs</td>
+        <td>Python, Faker</td>
+    </tr>
+    <tr>
+    	<td>Ingestão de Dados</td>
+        <td>Apache Kafka, Kafka Connect</td>
+    </tr>
+    <tr>
+    	<td>Processamento</td>
+        <td>Apache Spark</td>
+    </tr>
+    <tr>
+    	<td>Orquestração</td>
+        <td>Apache Airflow</td>
+    </tr>
+    <tr>
+    	<td>Armazenamento</td>
+        <td>Data Lake HDFS</td>
+    </tr>
+    <tr>
+    	<td>Observabilidade</td>
+        <td>Grafana</td>
+    </tr>
+</table>
+
+**Requisitos Técnicos**
+
+##### 1. **Funcionais**
+##### 1.1. Ingestão de logs em tempo real e em lote
+##### 1.2. Enriquecimento de dados
+##### 1.3. Armazenamento em camadas (**raw**, **enriched** e **curated**)
+##### 1.4. Geração de métricas agregadas (volume, erros e latência)
+##### 1.5. Atualização do dashboard com intervalo máximo de 5 minutos
+
+##### 2. **Não Funcionais**
+##### 2.1. Escalabilidade: suportar até 5.000 requisições por segundo
+##### 2.2. Alta disponibilidade: tolerância a falhas nos componentes críticos
+##### 2.3. Performance: tempo de processamento por lote menor que 2 minutos
+##### 2.4. Observabilidade: logs, métricas e tracing integrados
+
+##### 3. Equipe
+##### 3.1. Um engenheiro de dados com experiência em Kafka, Spark e Airflow
+##### 3.2. Um analista de segurança para validação
+
+**Entregáveis**
+
+- Pipeline de ingestão em Kafka com documentos de configuração;
+- Jobs Spark (stream e batch) documentados e versionados;
+- DAGs Airflow para orquestração de workloads;
+- Data Lake estruturado com camada raw, enriched e curated;
+- Dashboard Grafana com três painéis: volume, erros e latência.
+
