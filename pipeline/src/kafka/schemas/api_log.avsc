@@ -1,0 +1,13 @@
+{
+    "namespace": "com.projetoaplicado.logs",
+    "type": "record",
+    "name": "ApiLog",
+    "fields": [
+        { "name": "timestamp", "type": "long" },
+        { "name": "method", "type": "string" },
+        { "name": "status", "type": "int" },
+        { "name": "endpoint", "type": "string" },
+        { "name": "userAgent", "type": "string" },
+        { "name": "ip", "type": "string" }
+    ]
+}
